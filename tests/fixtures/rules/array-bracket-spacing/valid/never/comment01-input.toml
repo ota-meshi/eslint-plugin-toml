@@ -1,0 +1,5 @@
+# {}
+foo = [ # comment
+  1]
+bar = [ # comment
+]
