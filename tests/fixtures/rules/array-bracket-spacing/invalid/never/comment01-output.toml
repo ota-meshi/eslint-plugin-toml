@@ -1,0 +1,4 @@
+# array-bracket-spacing/invalid/never/comment01-input.toml
+# {}
+foo = [ # comment
+  1]

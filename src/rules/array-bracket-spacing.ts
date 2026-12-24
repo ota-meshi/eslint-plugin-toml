@@ -1,7 +1,7 @@
 import type { AST } from "toml-eslint-parser";
 import { createRule } from "../utils/index.ts";
 
-import { isTokenOnSameLine } from "../utils/ast-utils.ts";
+import { isCommentToken, isTokenOnSameLine } from "../utils/ast-utils.ts";
 interface Schema1 {
   singleValue?: boolean;
   objectsInArrays?: boolean;
@@ -216,7 +216,10 @@ export default createRule("array-bracket-spacing", {
           if (!sourceCode.isSpaceBetween(first, second))
             reportRequiredBeginningSpace(node, first);
         } else {
-          if (sourceCode.isSpaceBetween(first, second))
+          if (
+            sourceCode.isSpaceBetween(first, second) &&
+            !isCommentToken(second)
+          )
             reportNoBeginningSpace(node, first);
         }
       }
