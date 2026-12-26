@@ -101,7 +101,9 @@ export class TOMLLanguage implements Language<{
           {
             message,
             line: parseError.lineNumber ?? 1,
-            column: parseError.column ?? 1,
+            // `toml-eslint-parser` reports 0-based columns, but the columns of
+            // parse errors reported to ESLint are 1-based.
+            column: (parseError.column ?? 0) + 1,
           },
         ],
       };
