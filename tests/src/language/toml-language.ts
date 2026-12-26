@@ -42,7 +42,7 @@ describe("TOML Language", () => {
           fatal: true,
           message: "Parsing error: Unterminated string constant",
           line: 1,
-          column: 12,
+          column: 13,
           ruleId: null,
           severity: 2,
           ...(Linter.version.startsWith("9.")
@@ -52,6 +52,19 @@ describe("TOML Language", () => {
             : {}),
         },
       ]);
+    });
+
+    it("should report 1-based columns for parse errors", () => {
+      const locations = (code: string) =>
+        linter
+          .verify(code, createConfig(), "test.toml")
+          .map(({ line, column }) => ({ line, column }));
+
+      // `@` is the 5th character of the line.
+      assert.deepStrictEqual(locations(`a = @\n`), [{ line: 1, column: 5 }]);
+
+      // The error is at the first character of the 2nd line.
+      assert.deepStrictEqual(locations(`a\n= 1\n`), [{ line: 2, column: 1 }]);
     });
   });
 });
