@@ -25,7 +25,7 @@ Note: The rule is skipped when the parser's TOML version is v1.0 because multili
 <!-- eslint-skip -->
 
 ```toml
-# eslint toml/inline-table-key-value-newline: 'error'
+# eslint toml/inline-table-key-value-newline: ["error", { allowAllPropertiesOnSameLine: false }]
 
 # ✓ GOOD (multiline)
 val1 = {

@@ -48,8 +48,8 @@ This rule has two options, a string option and an object option.
 
 - First option:
 
-  - `"never"` (default) disallows spacing inside of braces
-  - `"always"` requires spacing inside of braces (except `{}`)
+  - `"always"` (default) requires spacing inside of braces (except `{}`)
+  - `"never"` disallows spacing inside of braces
 
 - Second option:
 
